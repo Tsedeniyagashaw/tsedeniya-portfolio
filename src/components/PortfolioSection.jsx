@@ -7,6 +7,9 @@ import netflixR from '../assets/netflix-react-desktop.42562debe273c27343a3.png';
 import portfolio from '../assets/Screenshot (444).png';
 import travel from '../assets/travelwebsite.png';
 import foodfinder from '../assets/foodfinder.png';
+import shop from '../assets/shopping.png';
+import disney from '../assets/disney.png';
+import furniture from '../assets/furniture.png';
 
 const projects = [
   {
@@ -51,6 +54,30 @@ const projects = [
     link: "https://dfg-9876-ghcfkuhjbhb.netlify.app/",
     github: "https://github.com/Tsedeniyagashaw/Netflix-Clone-using-Bootstrap"
   },
+{
+  image: [shop],
+  title: "NextJS E-commerce Platform",
+  description: "A modern, fully responsive e-commerce website built with NextJS and TailwindCSS, featuring a seamless shopping experience.",
+  link: "https://shopping-website-gb64.vercel.app/",
+  github: "https://github.com/Tsedeniyagashaw/shopping_website"
+},
+
+{
+  image: [furniture],
+  title: "React Furniture Store",
+  description: "A sleek and responsive furniture website built with React and TailwindCSS, showcasing products with an intuitive user interface.",
+  link: "https://furniture-mu-nine.vercel.app/",
+  github: "https://github.com/Tsedeniyagashaw/furniture"
+},
+
+{
+  image: [disney],
+  title: "Disney+ Website Clone",
+  description: "A faithful clone of Disney’s official website, built with React and TailwindCSS, demonstrating responsive design and dynamic content layout.",
+  link: "https://disney-clone-black.vercel.app/",
+  github: "https://github.com/Tsedeniyagashaw/disney_clone"
+},
+
 ];
 
 
