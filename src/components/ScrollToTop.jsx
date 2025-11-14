@@ -29,7 +29,7 @@ const ScrollToTop = () => {
       {isVisible && (
         <button
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-50 p-3 rounded-full bg-purple-700 text-white shadow-lg hover:bg-purple-800 
+          className="fixed bottom-8 right-8 z-50 p-3 rounded-full bg-purple-700 text-white shadow-lg hover:bg-purple-900 
                      transition-all duration-300 animate-bounce-slow"
         >
           <FaAngleUp className="w-6 h-6" />
