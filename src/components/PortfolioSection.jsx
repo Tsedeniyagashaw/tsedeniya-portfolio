@@ -1,15 +1,15 @@
 import React from "react";
 import { motion } from "framer-motion";
 import PortfolioCard from "./PortfolioCard";
-import apple from '../assets/apple-react-desktop.1e04383b9985a4edd427.png';
-import netflix from '../assets/netflix-react-desktop.42562debe273c27343a3.png';
-import netflixR from '../assets/netflix-react-desktop.42562debe273c27343a3.png';
-import portfolio from '../assets/Screenshot (444).png';
-import travel from '../assets/travelwebsite.png';
-import foodfinder from '../assets/foodfinder.png';
-import shop from '../assets/shopping.png';
-import disney from '../assets/disney.png';
-import furniture from '../assets/furniture.png';
+import apple from '/apple-react-desktop.1e04383b9985a4edd427.png';
+import netflix from '/netflix-react-desktop.42562debe273c27343a3.png';
+import netflixR from '/netflix-react-desktop.42562debe273c27343a3.png';
+import portfolio from '/Screenshot (444).png';
+import travel from '/travelwebsite.png';
+import foodfinder from '/foodfinder.png';
+import shop from '/shopping.png';
+import disney from '/disney.png';
+import furniture from '/furniture.png';
 
 const projects = [
   {

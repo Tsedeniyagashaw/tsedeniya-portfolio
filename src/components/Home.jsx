@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import profile from '../assets/profileR-removebg-preview-removebg-preview (1).png';
+import profile from '/profileR-removebg-preview-removebg-preview (1).png';
 
 function Home() {
   return (

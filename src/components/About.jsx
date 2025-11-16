@@ -1,5 +1,5 @@
 import React from 'react';
-import profile from '../assets/profile-removebg-preview (1).png';
+import profile from '/profile-removebg-preview (1).png';
 import { FaLinkedin, FaGithub, FaEnvelope,  FaPaperPlane } from "react-icons/fa";
 import { motion } from 'framer-motion';
 
