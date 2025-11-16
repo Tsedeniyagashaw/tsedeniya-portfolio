@@ -48,7 +48,10 @@ function About() {
             viewport={{ once: true }}
             transition={{ duration: 1, delay: 0.5 }}
           >
-            I am a dedicated and passionate web developer with a strong foundation in both front-end and back-end technologies. I thrive on transforming complex problems into elegant solutions, ensuring that every project I undertake is not only functional but also aesthetically pleasing. With a keen eye for detail and a commitment to continuous learning, I am eager to contribute my skills and creativity to dynamic development teams and innovative projects.
+            I build websites that are easy to use and look clean.
+            I enjoy learning new things and finding simple solutions to problems.
+            I mainly work on the front-end, and I’m currently building my skills in back-end development.
+            I like understanding how things work behind the scenes and improving them step by step to make the whole system better.
           </motion.p>
 
           <div className="flex space-x-4 mt-6">
