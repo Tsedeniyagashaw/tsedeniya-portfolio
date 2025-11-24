@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
 import { Link as ScrollLink } from "react-scroll"; 
-import resumePDF from "/TsedeniyaGashawCV.pdf";
+import resumePDF from "/Tsedeniya_gashawCV.pdf";
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
