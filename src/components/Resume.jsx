@@ -1,9 +1,7 @@
-import resumePDF from "/Tsedeniya_Gashaw_CV.pdf";
-
 function Resume() {
   return (
     <iframe
-      src={resumePDF}
+      src="/Tsedeniya_Gashaw_CV.pdf"
       title="Resume"
       className="w-screen h-screen border-0"
     />
