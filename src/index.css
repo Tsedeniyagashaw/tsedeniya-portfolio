@@ -2,11 +2,24 @@
 @import "tailwindcss";
 
 
-/* Optional: set as default for body */
 html {
   scroll-behavior: smooth;
 }
 
-body {
-  font-family: 'Poppins', sans-serif;
+body{
+    font-family:"Inter",sans-serif;
+}
+
+h1,h2,h3,h4,h5,h6{
+    font-family:"Sora",sans-serif;
+}
+
+@keyframes draw-border {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.group:hover rect {
+  animation: draw-border 1s ease forwards;
 }

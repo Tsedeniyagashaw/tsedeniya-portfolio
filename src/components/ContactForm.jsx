@@ -1,195 +1,262 @@
-import React, { useState, useRef } from 'react';
-import { motion } from 'framer-motion';
-import { FaTimes } from 'react-icons/fa'; 
+import React, { useState, useRef } from "react";
+import { motion } from "framer-motion";
+import {
+  FaTimes,
+  FaEnvelope,
+  FaLinkedin,
+  FaGithub,
+  FaPaperPlane,
+  FaMapMarkerAlt,
+} from "react-icons/fa";
+import { HiArrowUpRight } from "react-icons/hi2";
 
 export default function ContactForm() {
- 
   const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    email: '',
-    message: '',
-    topic: ''
+    name: "",
+    phone: "",
+    email: "",
+    message: "",
   });
-  const [isSubmitted, setIsSubmitted] = useState(false); 
+
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
   const formRef = useRef();
+
   const handleInputChange = (e) => {
     const { name, value } = e.target;
+
     setFormData({
       ...formData,
-      [name]: value
+      [name]: value,
     });
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const formActionURL = "https://formspree.io/f/xwpkopnl";
 
     const form = new FormData(formRef.current);
 
-    fetch(formActionURL, {
-      method: 'POST',
+    fetch("https://formspree.io/f/xwpkopnl", {
+      method: "POST",
       body: form,
       headers: {
-        'Accept': 'application/json',
+        Accept: "application/json",
       },
     })
-      .then(response => {
+      .then((response) => {
         if (response.ok) {
           setIsSubmitted(true);
+
           setTimeout(() => {
             formRef.current.reset();
+
             setFormData({
-              name: '',
-              phone: '',
-              email: '',
-              message: '',
-              topic: ''
+              name: "",
+              phone: "",
+              email: "",
+              message: "",
             });
-            setIsSubmitted(false); 
-          }, 3000); 
-        } else {
-          alert("There was a problem with the submission.");
+
+            setIsSubmitted(false);
+          }, 3000);
         }
       })
-      .catch(err => {
-        console.error(err);
+      .catch(() => {
         alert("Error submitting form");
       });
   };
 
-
-  const closeSuccessMessage = () => {
-    setIsSubmitted(false);
-  };
-
   return (
-    <div id="contact" className="min-h-screen bg-gray-100 flex items-center justify-center p-6">
-      <div className="w-full max-w-2xl p-8 md:p-10">
+    <section id="contact" className="bg-gray-100 py-28 px-6">
+      <div className="max-w-6xl mx-auto">
+        {/* Header Section - Centered */}
+        <div className="text-center mb-16">
+          <p className="uppercase tracking-[0.25em] text-sm text-gray-500">
+            Get In Touch
+          </p>
+          <h2 className="text-3xl md:text-5xl font-bold text-[#0a192f] mt-3">
+            Let's Work Together
+          </h2>
+          <p className="mt-5 text-gray-600 leading-8 max-w-md mx-auto">
+            Whether you have a project idea, a job opportunity, or just want
+            to connect, I'd love to hear from you.
+          </p>
+        </div>
 
-        <motion.div
-          className="text-center mb-10"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1 }}
-        >
-          <p className="text-sm text-gray-500 uppercase tracking-wide">Get In Touch</p>
-          <h1 className="text-3xl font-bold text-gray-900 mt-2">Contact me</h1>
-          <p className="text-gray-500 mt-2">Let's create something amazing together.</p>
-        </motion.div>
-        {isSubmitted && (
+        {/* Grid Section */}
+        <div className="grid md:grid-cols-2 gap-16 items-start">
+          {/* Form Section */}
           <motion.div
-            className="fixed top-0 left-1/2 transform -translate-x-1/2 w-96 bg-purple-100 text-purple-600 p-4 rounded-md shadow-md z-50 flex justify-between items-center"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            <p className="text-center text-md">Thank you! Your message has been sent successfully.</p>
-            <button onClick={closeSuccessMessage} className="text-purple-600 hover:text-purple-800">
-              <FaTimes size={20} />
-            </button>
-          </motion.div>
-        )}
-        <motion.form
-          ref={formRef}
-          onSubmit={handleSubmit}
-          className="space-y-6"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1, delay: 0.2 }}
-          action="https://formspree.io/f/xwpkopnl"  
-          method="POST"
-        >
-
-          <motion.div
-            className="grid grid-cols-1 gap-6"
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: 40 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 1, delay: 0.3 }}
+            transition={{ duration: 0.7 }}
+            className="rounded-2xl p-8 md:p-10 "
           >
-            <div>
-              <label className="block text-gray-700 mb-2">Full name</label>
+            <h3 className="text-2xl font-bold text-[#0a192f] mb-8">
+              Send me a Message
+            </h3>
+            <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
               <input
                 type="text"
                 name="name"
+                placeholder="Full name"
                 value={formData.name}
                 onChange={handleInputChange}
-                className="w-full px-4 py-2 rounded-md border border-gray-300 focus:ring-2 focus:ring-purple-500 outline-none"
+                className="w-full px-4 py-3 rounded-lg border border-gray-300 outline-none focus:ring-2 focus:ring-[#4C1D95] focus:border-transparent transition"
                 required
               />
-            </div>
-          </motion.div>
+              <div className="grid md:grid-cols-2 gap-5">
+                <input
+                  type="email"
+                  name="email"
+                  placeholder="Email"
+                  value={formData.email}
+                  onChange={handleInputChange}
+                  className="w-full px-4 py-3 rounded-lg border border-gray-300 outline-none focus:ring-2 focus:ring-[#4C1D95] focus:border-transparent transition"
+                  required
+                />
+                <input
+                  type="number"
+                  name="phone"
+                  placeholder="Phone"
+                  value={formData.phone}
+                  onChange={handleInputChange}
+                  className="w-full px-4 py-3 rounded-lg border border-gray-300 outline-none focus:ring-2 focus:ring-[#4C1D95] focus:border-transparent transition [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                />
+              </div>
 
-          <motion.div
-            className="grid grid-cols-1 md:grid-cols-2 gap-6"
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, delay: 0.4 }}
-          >
-            <div>
-              <label className="block text-gray-700 mb-2">Email</label>
-              <input
-                type="email"
-                name="email" 
-                value={formData.email}
+              <textarea
+                name="message"
+                rows="5"
+                placeholder="Your message..."
+                value={formData.message}
                 onChange={handleInputChange}
-                className="w-full px-4 py-2 rounded-md border border-gray-300 focus:ring-2 focus:ring-purple-500 outline-none"
+                className="w-full px-4 py-3 rounded-lg border border-gray-300 outline-none focus:ring-2 focus:ring-[#4C1D95] focus:border-transparent transition resize-y"
                 required
               />
-            </div>
-            <div>
-              <label className="block text-gray-700 mb-2">Phone number</label>
-              <input
-                type="number"
-                name="phone"
-                value={formData.phone}
-                onChange={handleInputChange}
-                className="w-full px-4 py-2 rounded-md border border-gray-300 focus:ring-2 focus:ring-purple-500 outline-none"
-                required
-              />
-            </div>
+
+              <button
+                type="submit"
+                className="px-8 py-3 rounded-lg bg-[#4C1D95] text-white hover:bg-purple-700 transition-colors duration-300 font-medium"
+              >
+                Send Message
+              </button>
+            </form>
           </motion.div>
 
+          {/* Info Section - Pushed down with pt-8 or mt-8 */}
           <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -40 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 1, delay: 0.6 }}
+            transition={{ duration: 0.7 }}
+            className="space-y-8 mt-8 md:mt-15 lg:mt-30"
           >
-            <label className="block text-gray-700 mb-2">Message</label>
-            <textarea
-              name="message"
-              value={formData.message}
-              onChange={handleInputChange}
-              rows="5"
-              placeholder="Type your message..."
-              className="w-full px-4 py-2 rounded-md border border-gray-300 focus:ring-2 focus:ring-purple-500 outline-none"
-              required
-            ></textarea>
-          </motion.div>
+            {/* Contact cards */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-4 p-4 rounded-xl border border-gray-200  hover:border-[#4C1D95]  transition-all duration-300">
+                <div className="w-11 h-11 rounded-full bg-purple-100 text-[#4C1D95] flex items-center justify-center flex-shrink-0">
+                  <FaEnvelope />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm text-gray-500">Email</p>
+                  <p className="text-gray-800 truncate">tsedeniyagashaw672@gmail.com</p>
+                </div>
+              </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1, delay: 0.8 }}
-            className="text-center"
-          >
-            <button
-              type="submit"
-              className="px-8 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 transition"
-            >
-              Send
-            </button>
+              <div className="flex items-center gap-4 p-4 rounded-xl border border-gray-200 hover:border-[#4C1D95] transition-all duration-300">
+                <div className="w-11 h-11 rounded-full bg-purple-100 text-[#4C1D95] flex items-center justify-center flex-shrink-0">
+                  <FaMapMarkerAlt />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm text-gray-500">Location</p>
+                  <p className="text-gray-800">Addis Ababa, Ethiopia</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Socials */}
+            <div className="flex flex-wrap gap-4">
+              <a
+                href="https://www.linkedin.com/in/tsedeniyagashaw"
+                target="_blank"
+                rel="noreferrer"
+                className="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center text-gray-500 hover:bg-[#4C1D95] hover:text-white hover:border-[#4C1D95] transition-all duration-300"
+              >
+                <FaLinkedin size={20} />
+              </a>
+
+              <a
+                href="https://github.com/Tsedeniyagashaw"
+                target="_blank"
+                rel="noreferrer"
+                className="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center text-gray-500 hover:bg-[#4C1D95] hover:text-white hover:border-[#4C1D95] transition-all duration-300"
+              >
+                <FaGithub size={20} />
+              </a>
+
+              <a
+                href="https://t.me/tsedeniya_g"
+                target="_blank"
+                rel="noreferrer"
+                className="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center text-gray-500 hover:bg-[#4C1D95] hover:text-white hover:border-[#4C1D95] transition-all duration-300"
+              >
+                <FaPaperPlane size={20} />
+              </a> 
+                    <a
+  href="/resume"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="
+    inline-flex
+    items-center
+    gap-2
+    px-7
+    py-3
+    rounded-lg
+    border
+    border-[#4C1D95]
+    text-[#4C1D95]
+    font-medium
+    transition-all
+    duration-300
+    hover:bg-[#4C1D95]
+    hover:text-white
+  
+    ml-0
+    lg:ml-40
+  "
+>
+  View Resume
+  <HiArrowUpRight className="text-lg" />
+</a>
+
+            
+            </div>
+
+  
           </motion.div>
-        </motion.form>
+        </div>
       </div>
-    </div>
+
+      {/* Success Toast */}
+      {isSubmitted && (
+        <motion.div
+          className="fixed top-5 left-1/2 -translate-x-1/2 bg-green-100 text-green-700 px-6 py-4 rounded-lg shadow-lg flex items-center gap-4 z-50 max-w-md w-full mx-4"
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -20 }}
+        >
+          <span className="flex-1">✓ Message sent successfully!</span>
+          <button
+            onClick={() => setIsSubmitted(false)}
+            className="text-green-700 hover:text-green-900 transition-colors flex-shrink-0"
+          >
+            <FaTimes />
+          </button>
+        </motion.div>
+      )}
+    </section>
   );
 }

@@ -1,113 +1,130 @@
-import { useState, useEffect } from "react";
+import { useState,useEffect } from "react";
+import { Link as ScrollLink } from "react-scroll";
 import { FaBars, FaTimes } from "react-icons/fa";
-import { Link as ScrollLink } from "react-scroll"; 
-import resumePDF from "/Tsedeniya_gashawCV.pdf";
+import { HiArrowUpRight } from "react-icons/hi2";
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
-
-  const handleScroll = () => {
-    const sections = ["home", "about", "skills", "portfolio", "education", "contact"];
-    let currentSection = "";
-
-    sections.forEach((section) => {
-      const element = document.getElementById(section);
-      if (element) {
-        const rect = element.getBoundingClientRect();
-        if (rect.top <= 0 && rect.bottom >= 0) {
-          currentSection = section;
-        }
-      }
-    });
-
-    setActiveSection(currentSection);
-  };
+    const [showHeader, setShowHeader] = useState(true);
+    const [activeSection, setActiveSection] = useState("about");
 
   useEffect(() => {
+    let lastScrollY = window.scrollY;
+
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+
+      if (currentScrollY > lastScrollY && currentScrollY > 100) {
+        // scrolling down
+        setShowHeader(false);
+      } else {
+        // scrolling up
+        setShowHeader(true);
+      }
+
+      lastScrollY = currentScrollY;
+    };
+
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
+
+  const navItems = [
+    // { id: "home", label: "Home" },
+    { id: "about", label: "About" },
+    { id: "skills", label: "Skills" },
+    { id: "projects", label: "Projects" },
+    { id: "experience", label: "Experience" },
+    { id: "contact", label: "Contact" },
+  ];
 
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className="fixed top-0 left-0 w-full shadow-md bg-white z-50">
-      <div className="mx-auto flex items-center justify-between py-4 px-6">
-        <h1 className="font-bold text-3xl md:text-4xl text-purple-700">TG</h1>
+    <header className={`fixed top-0 left-0 w-full z-50 bg-white/80   ${showHeader ? "translate-y-0" : "-translate-y-full"} backdrop-blur-xl border-b border-gray-200`}>
+      <div className="max-w-6xl mx-auto px-6 h-18 flex items-center justify-between">
+        <ScrollLink  to="home" smooth duration={500}  className="cursor-pointer select-none">
+          <h6 className="logo-font text-xl font-small tracking-tight text-[#4C1D95]">
+     
+            Tsedeniya Gashaw
+      
+          </h6>
+        </ScrollLink>
 
-        <nav className="hidden md:flex">
-          <ul className="flex gap-8 items-center text-gray-700 font-medium">
-            {["home", "about", "skills", "portfolio", "education", "contact"].map((section) => (
-              <li key={section}>
-                <ScrollLink
-                  to={section}
-                  smooth={true}
-                  duration={200}
-                  offset={-70}  
-                  className={`cursor-pointer hover:text-purple-700 ${
-                    activeSection === section ? "text-purple-700" : ""
-                  }`}
-                >
-                  {section.charAt(0).toUpperCase() + section.slice(1)}
-                </ScrollLink>
-              </li>
-            ))}
-          </ul>
+        <nav className="hidden lg:flex items-center gap-8">
+
+          {navItems.map((item) => (
+             <ScrollLink
+  key={item.id}
+  to={item.id}
+  spy
+  smooth
+  duration={500}
+  offset={-80}
+  onSetActive={() => setActiveSection(item.id)}
+>
+  <div className="flex cursor-pointer  flex-col items-center gap-1">
+   <span
+  className={`
+    transition-colors duration-300
+    ${
+      activeSection === item.id
+        ? "text-[#4C1D95]"
+        : "text-gray-700 hover:text-purple-800"
+    }
+  `}
+>
+  {item.label}
+</span>
+
+    <span
+      className={`w-1.5 h-1.5 rounded-full transition-all ${
+        activeSection === item.id
+          ? "bg-[#4C1D95]"
+          : "bg-transparent"
+      }`}
+    />
+  </div>
+</ScrollLink>
+          ))}
         </nav>
 
-        <div className="hidden md:block">
-          <a
-            href={resumePDF}
-            download="Tsedeniya_Gashaw_Resume.pdf"
-            className="border-2 border-purple-500 text-purple-700 px-4 py-2 rounded-md hover:bg-purple-500 hover:text-white transition"
-          >
-            Resume
-          </a>
-        </div>
 
- 
-        <button
-          className="md:hidden text-2xl text-purple-700"
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
+       <a href="/resume" target="_blank" rel="noopener noreferrer"
+  className="hidden lg:flex items-center gap-2 px-5 py-2.5 rounded-lg hover:border hover:border-[#4C1D95] hover:text-[#4C1D95] hover:bg-white
+    font-medium bg-[#4C1D95] text-white transition-all duration-300">
+  Resume
+  <HiArrowUpRight className="text-md font-bold" />
+</a>
+
+        <button  onClick={() => setMenuOpen(!menuOpen)}  className="lg:hidden text-2xl text-gray-800">
           {menuOpen ? <FaTimes /> : <FaBars />}
         </button>
-      </div>
+</div>
 
-      <div
-        className={`md:hidden absolute top-full left-0 right-0 bg-white shadow-md overflow-hidden transition-all duration-500 ease-in-out ${
-          menuOpen ? "max-h-screen opacity-100" : "max-h-0 opacity-0"
-        }`}
-      >
-        <ul className="flex flex-col gap-4 py-6 px-6 text-gray-700 font-medium">
-          {["home", "about", "skills", "portfolio", "education", "contact"].map((section) => (
-            <li key={section}>
-              <ScrollLink
-                to={section}
-                smooth={true}
-                duration={600}
-                offset={-70}
-                onClick={closeMenu}
-                className={`cursor-pointer hover:text-purple-700 ${
-                  activeSection === section ? "text-purple-700" : ""
-                }`}
-              >
-                {section.charAt(0).toUpperCase() + section.slice(1)}
+      <div className={`lg:hidden overflow-hidden transition-all duration-300 ${menuOpen ? "max-h-[500px]" : "max-h-0"}`}>
+        <div className="border-t border-gray-200 bg-white px-6 py-6">
+          <div className="flex flex-col gap-6">
+
+            {navItems.map((item) => (
+              <ScrollLink  key={item.id} to={item.id} spy smooth duration={500} offset={-80} onClick={closeMenu} activeClass="text-[#4C1D95]"
+                className="cursor-pointer text-gray-700 hover:text-[#4C1D95] transition font-medium">
+                {item.label}
               </ScrollLink>
-            </li>
-          ))}
-          <li>
-            <a
-              href={resumePDF}
-              download="Tsedeniya_Gashaw_Resume.pdf"
-              className="block text-center border-2 border-purple-500 text-purple-700 px-4 py-2 rounded-md hover:bg-purple-500 hover:text-white transition"
-              onClick={closeMenu}
-            >
+            ))}
+
+            <a href="/resume" target="_blank" rel="noopener noreferrer" onClick={closeMenu}
+              className="flex items-center gap-2 font-medium text-gray-900 hover:text-[#4C1D95] transition">
               Resume
+              <HiArrowUpRight />
             </a>
-          </li>
-        </ul>
+
+          </div>
+
+        </div>
       </div>
     </header>
   );

@@ -15,29 +15,29 @@ export default function Footer() {
       transition={{ duration: 1 }}
       className="min-w-0"
     >
-      <h2 className="text-lg font-semibold text-purple-600">Tsedeniya Gashaw</h2>
+      <h2 className="text-lg font-semibold text-[#4C1D95]">Tsedeniya Gashaw</h2>
       <p className="mt-2 text-gray-600">
         Passionate Frontend developer building modern and efficient web applications. 
       </p>
       <div className="flex space-x-4 mt-6 flex-wrap">
         <a href="mailto:tsedeniyagashaw672@gmail.com" 
-          className="text-gray-500 hover:text-purple-600"
+          className="text-gray-500 hover:text-[#4C1D95]"
           target="_blank"
         >
           <FaEnvelope size={20} />
         </a>
         <a href="https://www.linkedin.com/in/tsedeniyagashaw?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
-          className="text-gray-500 hover:text-purple-600"
+          className="text-gray-500 hover:text-[#4C1D95]"
         >
           <FaLinkedin size={20} />
         </a>
         <a href="https://github.com/Tsedeniyagashaw" 
-          className="text-gray-500 hover:text-purple-600"
+          className="text-gray-500 hover:text-[#4C1D95]"
         >
           <FaGithub size={20} />
         </a>
         <a href="https://t.me/tsedeniya_g" target="_blank" 
-          className="text-gray-500 hover:text-purple-600"
+          className="text-gray-500 hover:text-[#4C1D95]"
         >
           <FaPaperPlane size={20} />
         </a>
@@ -54,12 +54,12 @@ export default function Footer() {
     >
       <h3 className="text-lg font-semibold text-gray-800">Quick Links</h3>
       <ul className="mt-4 space-y-2 text-gray-600">
-        <li><a href="#home" className="hover:text-purple-600">Home</a></li>
-        <li><a href="#portfolio" className="hover:text-purple-600">Portfolio</a></li>
-        <li><a href="#about" className="hover:text-purple-600">About Me</a></li>
-        <li><a href="#skills" className="hover:text-purple-600">Skills</a></li>
-        <li><a href="#education" className="hover:text-purple-600">Education</a></li>
-        <li><a href="#contact" className="hover:text-purple-600">Contact</a></li>
+        {/* <li><a href="#home" className="hover:text-[#4C1D95]">Home</a></li> */}
+        <li><a href="#about" className="hover:text-[#4C1D95]">About Me</a></li>
+        <li><a href="#projects" className="hover:text-[#4C1D95]">Projects</a></li>
+        <li><a href="#skills" className="hover:text-[#4C1D95]">Skills</a></li>
+        <li><a href="#experience" className="hover:text-[#4C1D95]">Experience</a></li>
+        <li><a href="#contact" className="hover:text-[#4C1D95]">Contact</a></li>
       </ul>
     </motion.div>
 
@@ -74,11 +74,11 @@ export default function Footer() {
       <h3 className="text-lg font-semibold text-gray-800">Contact</h3>
       <ul className="mt-4 space-y-2 text-gray-600 break-words">
         <li className="flex items-center space-x-2">
-          <MdEmail className="text-purple-600" />
+          <MdEmail className="text-[#4C1D95]" />
           <span className="break-all">tsedeniyagashaw672@gmail.com</span>
         </li>
         <li className="flex items-center space-x-2">
-          <MdPhone className="text-purple-600" />
+          <MdPhone className="text-[#4C1D95]" />
           <span>+251 904 0821 73</span>
         </li>
       </ul>
